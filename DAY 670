@@ -1,0 +1,25 @@
+Maximum Subarray Sum with One Square Allowed
+Difficulty: MediumAccuracy: 67.89%Submissions: 8K+Points: 4
+Given an integer array arr[], find the maximum subarray sum by squaring at most one element.
+
+
+
+
+
+
+class Solution {
+  public:
+    int maximumSubarray(vector<int>& arr) {
+        // code here
+        int withSquare = 0, withoutSquare = 0, ans = INT_MIN;
+
+        for (auto i : arr) {
+            withSquare = max(withSquare + i, withoutSquare + (i*i));
+            withoutSquare = max(withoutSquare+i, 0);
+
+            ans = max(ans, max(withSquare, withoutSquare));
+        }
+
+        return ans;
+    }
+};
