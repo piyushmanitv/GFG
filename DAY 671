@@ -1,0 +1,51 @@
+Count Paths Between Two Vertices
+Difficulty: MediumAccuracy: 56.57%Submissions: 37K+Points: 4
+Given a Directed Acyclic Graph (DAG) with V vertices numbered from 0 to V - 1, represented by an adjacency list adj[][], where adj[i] contains all vertices reachable from vertex i through a directed edge.
+
+You are also given two vertices u and v, count the total number of distinct paths from vertex u to vertex v. If no path exists between vertex u and vertex v, return 0.
+
+Note: Since the number of distinct paths can be very large, return modulo 109 + 7.
+
+
+
+
+
+
+
+
+
+class Solution {
+  public:
+    int countPaths(vector<vector<int>> &adj, int u, int v) {
+        int n = adj.size();
+        vector<int> indegree(n, 0);
+        for (int i = 0; i < n; i++) {
+            for (int nei : adj[i]) {
+                indegree[nei]++;
+            }
+        }
+        queue<int> q;
+        for (int i = 0; i < n; i++) {
+            if (indegree[i] == 0) q.push(i);
+        }
+        vector<int> topo;
+        while (!q.empty()) {
+            int node = q.front();
+            q.pop();
+            topo.push_back(node);
+            for (int nei : adj[node]) {
+                indegree[nei]--;
+                if (indegree[nei] == 0) q.push(nei);
+            }
+        }
+        const int MOD = 1e9 + 7;
+        vector<long long> dp(n, 0);
+        dp[u] = 1;
+        for (int node : topo) {
+            for (int nei : adj[node]) {
+                dp[nei] = (dp[nei] + dp[node]) % MOD;
+            }
+        }
+        return dp[v];
+    }
+};
