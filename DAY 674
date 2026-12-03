@@ -1,0 +1,42 @@
+M-Coloring Problem
+Difficulty: MediumAccuracy: 34.42%Submissions: 209K+Points: 4Average Time: 45m
+Given an undirected graph consisting of V vertices numbered from 0 to V - 1, represented by an adjacency list adj[][], and an integer m, check whether the graph can be colored using at most m different colors such that no two adjacent vertices have the same color.
+
+Note: The graph may be connected or disconnected.
+
+
+
+
+
+
+
+
+
+
+class Solution {
+  public:
+    bool isSafe(int node, vector<vector<int>> &adj, vector<int> &color, int c) {
+        for (int neigh : adj[node]) {
+            if (color[neigh] == c) return false;
+        }
+        return true;
+    }
+
+    bool solve(int node, vector<vector<int>> &adj, int m, vector<int> &color) {
+        if (node == (int)adj.size()) return true;
+        for (int c = 1; c <= m; c++) {
+            if (isSafe(node, adj, color, c)) {
+                color[node] = c;
+                if (solve(node + 1, adj, m, color)) return true;
+                color[node] = 0;
+            }
+        }
+        return false;
+    }
+
+    bool graphColoring(vector<vector<int>> &adj, int m) {
+        int V = adj.size();
+        vector<int> color(V, 0);
+        return solve(0, adj, m, color);
+    }
+};
