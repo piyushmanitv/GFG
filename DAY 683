@@ -1,0 +1,42 @@
+3732. Maximum Product of Three Elements After One Replacement
+Medium
+Topics
+premium lock icon
+Companies
+Hint
+You are given an integer array nums.
+
+You must replace exactly one element in the array with any integer value in the range [-105, 105] (inclusive).
+
+After performing this single replacement, determine the maximum possible product of any three elements at distinct indices from the modified array.
+
+Return an integer denoting the maximum product achievable.
+
+
+
+
+
+
+
+
+
+
+class Solution {
+public:
+    long long maxProduct(const vector<int>& nums) {
+        int max1 = 0, max2 = 0;
+
+        for (int num : nums) {
+            num = abs(num);
+
+            if (max1 <= num) {
+                max2 = max1;
+                max1 = num;
+            }
+            else if (max2 <= num) {
+                max2 = num;
+            }
+        }
+        return max1 * 100'000LL * max2;
+    }
+};
