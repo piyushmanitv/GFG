@@ -1,0 +1,43 @@
+Level of Node
+Difficulty: MediumAccuracy: 50.95%Submissions: 67K+Points: 4Average Time: 15m
+Given an undirected acyclic graph with V vertices numbered from 0 to V - 1, represented by an adjacency list adj[][], and an integer x, find the level of vertex x.
+
+The level of a vertex is the minimum number of edges required to reach it from vertex 0.
+
+Return -1 if vertex x is not reachable from vertex 0.
+
+
+
+
+
+
+
+
+
+
+class Solution {
+  public:
+    int nodeLevel(vector<vector<int>>& adj, int x) {
+        // code here
+        if(x==0) return 0;
+        int n=adj.size();
+        vector<bool> visited(n,0);
+        vector<int> level(n,-1);
+        queue<int> q;
+        visited[0]=true;
+        level[0]=0;
+        q.push(0);
+        while(!q.empty()){
+            int frontNode=q.front();
+            q.pop();
+            for(auto neigh:adj[frontNode]){
+                if(!visited[neigh]){
+                    level[neigh]=level[frontNode]+1;
+                    visited[neigh]=true;
+                    q.push(neigh);
+                }
+            }
+        }
+        return level[x];
+    }
+};
