@@ -1,0 +1,50 @@
+Graph is Tree or Not
+Difficulty: MediumAccuracy: 54.18%Submissions: 53K+Points: 4Average Time: 20m
+Given an undirected graph with V vertices numbered from 0 to V - 1 and an edge list edges[][], where each edge is represented as [u, v], indicating an edge between vertices u and v, check whether the graph is a tree.
+
+Return true if the graph is a tree; otherwise, return false.
+
+Note: The input graph can have self-loops and multiple edges.
+
+
+
+
+
+
+
+
+
+
+class Solution {
+public:
+    bool isTree(int V, vector<vector<int>>& edges) {
+        if (edges.size() != V - 1) return false;
+
+        vector<vector<int>> adj(V);
+        for (auto &e : edges) {
+            adj[e[0]].push_back(e[1]);
+            adj[e[1]].push_back(e[0]);
+        }
+
+        vector<bool> vis(V, false);
+        queue<int> q;
+        q.push(0);
+        vis[0] = true;
+        int count = 1;
+
+        while (!q.empty()) {
+            int u = q.front();
+            q.pop();
+
+            for (int v : adj[u]) {
+                if (!vis[v]) {
+                    vis[v] = true;
+                    count++;
+                    q.push(v);
+                }
+            }
+        }
+
+        return count == V;
+    }
+};
